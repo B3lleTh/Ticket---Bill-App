@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neoclub | Music & Sound </title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>SETTINGS</h2>
+    
+    <div class="field">
+        <label>Company Logo</label>
+        <input type="file" accept="image/*" onchange="processLogo(event)">
+    </div>
+    <div class="field">
+        <label>Brand Name</label>
+        <input type="text" id="in-brand" value="Neoclub" oninput="render()">
+    </div>
+    <div class="field">
+        <label>Customer Name</label>
+        <input type="text" id="in-client" value="Leonardo" oninput="render()">
+    </div>
+    <div class="field">
+        <label>QR URL</label>
+        <input type="text" id="in-qr-url" value="https://www.facebook.com/profile.php?id=61583235523254" onchange="updateQR()">
+    </div>
+
+    <div id="items-editor-list"></div>
+    <button class="secondary" onclick="addNewItem()">+ Add Item</button>
+
+    <div style="margin-top: 20px; border-top: 1px solid var(--border-ui); padding-top: 15px;">
+        <div class="field"><label>Discount $</label><input type="number" id="in-discount" value="0" oninput="render()"></div>
+        <div class="field"><label>Shipping Fee $</label><input type="number" id="in-shipping" value="0" oninput="render()"></div>
+    </div>
+
+    <button onclick="exportInvoice()">Download PDF</button>
+</div>
+
+<div class="preview-area">
+    <div class="zoom-scaler">
+        <div id="invoice-paper">
+            <div class="inv-header">
+                <div>
+                    <img id="logo-preview" src="">
+                    <h1 class="brand-title" id="out-brand">Neoclub</h1>
+                    <div style="margin-top: 20px;">
+                        <div style="font-weight:900; font-size:18px;">FECHA</div>
+                        <div style="font-size:18px;" id="out-date">--/--/----</div>
+                    </div>
+                </div>
+                <div id="qr-wrap"></div>
+            </div>
+
+            <div class="client-greeting">
+                <h2 class="client-hi">HOLA! <span id="out-client">CLIENTE</span></h2>
+                <p class="pedido-line">Tu pedido fue lo siguiente...</p>
+            </div>
+
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th style="width:50%">PRODUCTO / SERVICIO</th>
+                        <th style="width:15%; text-align:center;">CANT.</th>
+                        <th style="width:17.5%; text-align:right;">PRECIO</th>
+                        <th style="width:17.5%; text-align:right;">IMPORTE</th>
+                    </tr>
+                </thead>
+                <tbody id="out-rows"></tbody>
+            </table>
+
+            <div class="inv-footer">
+                <div class="slogan-container">
+                    <p style="font-size:18px; margin-bottom:30px;">Gracias por tu preferencia</p>
+                    <div class="slogan-text">TRANSFORMAMOS <b>IDEAS</b><br>EN <b>PIEZAS REALES</b></div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-row"><span>SUBTOTAL</span><span id="out-sub">$0.00</span></div>
+                    <div class="summary-row"><span>DESCUENTO</span><span id="out-desc">$0.00</span></div>
+                    <div class="summary-row" id="out-shipping-row" style="display:none;"><span>ENVÍO</span><span id="out-extra">$0.00</span></div>
+                    <div class="summary-row total-final"><span>TOTAL</span><span id="out-total">$0.00</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html> 
